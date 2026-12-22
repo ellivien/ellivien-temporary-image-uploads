@@ -1,0 +1,27 @@
+{
+  "name": "ellivien-temporary-image-uploads",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Authenticated private R2-backed image uploads for companion portals",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ellivien/ellivien-temporary-image-uploads.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ai-companion",
+    "image-upload",
+    "cloudflare-r2",
+    "netlify-functions",
+    "vision"
+  ],
+  "scripts": {
+    "test": "node --test tests/image-upload-functions.test.cjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1028.0"
+  }
+}

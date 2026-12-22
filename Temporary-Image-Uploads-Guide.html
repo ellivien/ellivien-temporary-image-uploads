@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temporary Image Uploads Guide</title>
+  <style>
+    :root {
+      --ink: #241b33;
+      --muted: #665b75;
+      --paper: #fbf9ff;
+      --card: #ffffff;
+      --line: #e7ddf5;
+      --purple: #7c3aed;
+      --purple-deep: #4c1d95;
+      --purple-soft: #f2eaff;
+      --green: #ecfdf5;
+      --green-line: #bbf7d0;
+      --blue: #eff6ff;
+      --blue-line: #bfdbfe;
+      --amber: #fff7ed;
+      --amber-line: #fed7aa;
+      --rose: #fff1f2;
+      --rose-line: #fecdd3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, #f4edff 0, #fbf9ff 42%, #ffffff 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.62;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 30px 18px 64px;
+    }
+
+    .ellivien-guide-banner {
+      aspect-ratio: 2172 / 517;
+      min-height: 118px;
+      margin: -10px 0 30px;
+      border: 1px solid rgba(124, 58, 237, 0.18);
+      border-radius: 18px;
+      background-image: url("assets/ellivien-image-uploads-banner.webp");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-color: #fbf8ff;
+      box-shadow: 0 14px 34px rgba(76, 29, 149, 0.12);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f3ecff 58%, #ecfff8 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 18px 48px rgba(63, 33, 106, 0.12);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--purple);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.06;
+    }
+
+    h2 {
+      margin: 34px 0 14px;
+      font-size: 1.55rem;
+      color: #3b2464;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.14rem;
+      color: var(--purple-deep);
+    }
+
+    p { margin: 0 0 14px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: 0 10px 26px rgba(63, 33, 106, 0.06);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .field {
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .field.green { background: var(--green); border-color: var(--green-line); }
+    .field.blue { background: var(--blue); border-color: var(--blue-line); }
+    .field.amber { background: var(--amber); border-color: var(--amber-line); }
+    .field.rose { background: var(--rose); border-color: var(--rose-line); }
+
+    .pill {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.11);
+      color: #5b21b6;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .inline {
+      background: var(--purple-soft);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      color: var(--purple-deep);
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 14px 0;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: #171122;
+      color: #f8f5ff;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    ul, ol { padding-left: 1.35rem; }
+    li { margin: 7px 0; }
+    .quiet { color: var(--muted); }
+
+    .ellivien-standard-footer {
+      margin-top: 3em;
+      padding-top: 1.6em;
+      border-top: 1px solid #ddd;
+      color: #666;
+      font-size: 0.92em;
+      line-height: 1.6;
+    }
+
+    .ellivien-standard-footer p { margin: 0 0 0.75em; }
+    .ellivien-footer-note { font-size: 0.9em; font-style: italic; }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 22px; }
+    }
+
+    @media (max-width: 640px) {
+      .ellivien-guide-banner {
+        min-height: 78px;
+        margin: -18px 0 24px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="ellivien-guide-banner" role="img" aria-label="Ellivien branded banner"></div>
+
+    <section class="hero">
+      <p class="eyebrow">Ellivien companion toolkit</p>
+      <h1>Temporary Image Uploads Guide</h1>
+      <p>This pack adds a clean, authenticated image upload flow to a companion portal: a small plus button, multiple images per message, previews before sending, and temporary private R2-backed storage.</p>
+      <p>The important design choice is that images are visible to the companion for the current message only. They do not sit inside ongoing thread context forever.</p>
+    </section>
+
+    <section class="card">
+      <h2>Recommended Setup</h2>
+      <p>For most companion portals, the best first version is image/photo upload only. The user taps a small plus button beside the message input, selects one or more images, sees a compact preview strip, optionally types a caption in the normal message box, then sends.</p>
+      <p>Each preview has a small remove button so the wrong image can be removed before sending.</p>
+      <p>The browser sends the selected images with that one message. The saved thread keeps the text and a simple attachment note, not the full image data.</p>
+    </section>
+
+    <section>
+      <h2>What This Contains</h2>
+      <div class="grid">
+        <div class="field green">
+          <span class="pill">Clean UI</span>
+          <p>A small plus button keeps the input area quiet. The preview strip appears only when images are waiting to send.</p>
+        </div>
+        <div class="field blue">
+          <span class="pill">Multiple images</span>
+          <p>The default guide supports up to four images in one message. This can be raised, but four is a sensible mobile-first limit.</p>
+        </div>
+        <div class="field amber">
+          <span class="pill">Caption</span>
+          <p>No separate caption field is needed. The normal message text becomes the caption or question for the attached images.</p>
+        </div>
+        <div class="field rose">
+          <span class="pill">Remove before send</span>
+          <p>Each thumbnail has a small X button so the user can remove a mistaken attachment immediately.</p>
+        </div>
+        <div class="field green">
+          <span class="pill">Temporary</span>
+          <p>Images are sent to the model once. They are not saved into rolling context, cloud sync payloads, vector memory, or future prompts.</p>
+        </div>
+        <div class="field blue">
+          <span class="pill">Private R2</span>
+          <p>Authenticated upload and retrieval functions store images in a private Cloudflare R2 bucket under random keys in the <span class="inline">images/</span> prefix.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why Temporary Is Better</h2>
+      <div class="card">
+        <p>Images are large. If image data is saved inside the thread record, every sync, restore, memory pass, or context-building step becomes heavier than it needs to be.</p>
+        <p>Temporary image upload avoids that. The companion can see what was attached right now, but the portal does not keep paying for the same old image in later prompts.</p>
+        <p>If the user wants the companion to look at the same image again later, they can upload it again.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Pack Files</h2>
+      <div class="card">
+        <ul>
+          <li><span class="inline">README-FOR-AI.md</span> explains the implementation contract for an AI coding assistant.</li>
+          <li><span class="inline">CLIENT-QUESTIONS.txt</span> contains the short client planning checklist.</li>
+          <li><span class="inline">Implementation files/image-upload-index-integration.md</span> gives the browser-side code pattern.</li>
+          <li><span class="inline">Implementation files/netlify/functions/upload-image.js</span> validates and uploads image bytes to private Cloudflare R2.</li>
+          <li><span class="inline">Implementation files/netlify/functions/get-image.js</span> retrieves a private image for the current model request.</li>
+          <li><span class="inline">image-r2-storage.cjs</span> creates safe random keys and centralises private R2 access.</li>
+          <li><span class="inline">image-upload-auth.cjs</span> connects both routes to the portal's existing server-side authentication.</li>
+          <li><span class="inline">tests/image-upload-functions.test.cjs</span> checks authentication, image signatures, safe keys and private retrieval.</li>
+          <li><span class="inline">package.json</span> lists the R2 SDK dependency.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Environment Variables</h2>
+      <div class="card">
+        <p>Add these in Netlify:</p>
+        <pre><code>R2_ACCOUNT_ID
+R2_ACCESS_KEY_ID
+R2_SECRET_ACCESS_KEY
+R2_BUCKET_NAME</code></pre>
+        <p>Do not put these values in <span class="inline">index.html</span>. They belong in Netlify environment variables only.</p>
+        <p class="quiet">The bucket does not need to be public for this recommended version.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Authentication Is Required</h2>
+      <div class="card">
+        <p>The supplied functions deliberately fail closed. They reuse an existing <span class="inline">portal-auth-common.cjs</span> when available. If the target portal uses different authentication, connect <span class="inline">image-upload-auth.cjs</span> to its real server-side session check before deployment.</p>
+        <p>Do not make the R2 bucket public, put an R2 key or shared production secret in browser JavaScript, remove authentication because the URL is hard to guess, or deploy while production uploads still return the intentional authentication-not-configured response.</p>
+        <p class="quiet">The included bypass is restricted to localhost with <span class="inline">Bearer local-dev-bypass</span> for local testing.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Image Size and Netlify Limits</h2>
+      <div class="card">
+        <p>The browser resizes selected images to a maximum dimension of 1024 px and JPEG quality 0.85 before upload. The server then enforces a 4 MB decoded-image limit.</p>
+        <p>That server limit is intentional. Netlify's buffered function request limit is 6 MB, and base64 encoding adds roughly one third, so an advertised 10 MB JSON image upload would fail before the function could process it.</p>
+        <p class="quiet">The original local photo may be up to 20 MB, but the resized upload must remain below the server limit.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cloudflare R2 Setup</h2>
+      <div class="card">
+        <ol>
+          <li>Create a Cloudflare R2 bucket for portal uploads.</li>
+          <li>Create an R2 API token limited to that bucket.</li>
+          <li>Give the token Object Read &amp; Write permission.</li>
+          <li>Copy the Access Key ID and Secret Access Key when Cloudflare shows them.</li>
+          <li>Copy the Cloudflare Account ID.</li>
+          <li>Add the four Netlify environment variables listed above.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>Automatic Deletion</h2>
+      <div class="card">
+        <p>In the R2 bucket settings, create an object lifecycle rule:</p>
+        <pre><code>Rule name: delete-temporary-portal-images
+Prefix: images/
+Action: delete objects
+Age: 10 days</code></pre>
+        <p>Ten days is a practical default. It gives enough time for troubleshooting without turning image uploads into a permanent media archive.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Install Steps</h2>
+      <div class="card">
+        <ol>
+          <li>Back up the existing portal folder.</li>
+          <li>Copy all four supplied function files into <span class="inline">netlify/functions/</span>.</li>
+          <li>Add <span class="inline">@aws-sdk/client-s3</span> to <span class="inline">package.json</span>.</li>
+          <li>Add the R2 environment variables in Netlify.</li>
+          <li>Connect <span class="inline">image-upload-auth.cjs</span> to the portal's existing authenticated session.</li>
+          <li>Add the hidden file input, plus button, and preview strip to the input area.</li>
+          <li>Add the browser-side helpers from <span class="inline">image-upload-index-integration.md</span>.</li>
+          <li>Patch the send function so it fetches the protected R2 image and attaches it only to the current provider request.</li>
+          <li>Make sure saved thread messages do not include base64 image data.</li>
+          <li>Run <span class="inline">npm test</span>, then test one image, multiple images, remove-before-send, authentication, provider failure, text-only send, and refresh/restore.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>Future File Upload</h2>
+      <div class="card">
+        <p>The plus-button design can later become a general attachment menu, but general files need extra decisions. A PDF or DOCX is not the same as an image: the portal has to decide whether to extract text, save excerpts, keep the file temporary, or attach it to the thread longer term.</p>
+        <p>For a clean first install, keep this image-first and leave the architecture ready for future file upload.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Test Checklist</h2>
+      <div class="card">
+        <ol>
+          <li>Open the portal and send a normal text-only message.</li>
+          <li>Select one image and confirm the preview appears.</li>
+          <li>Remove the image with the preview X.</li>
+          <li>Select two or more images and send them with a caption.</li>
+          <li>Confirm the companion can see all attached images.</li>
+          <li>Confirm logged-out upload and retrieval both return 401.</li>
+          <li>Confirm a failed provider request leaves the text and attachments available to retry.</li>
+          <li>Refresh the portal and confirm the thread still loads.</li>
+          <li>Confirm the saved thread does not contain <span class="inline">data:image</span>, <span class="inline">blob:</span>, or base64 image payloads.</li>
+          <li>Confirm cloud sync, memory, and existing controls still work.</li>
+          <li>Confirm R2 objects are being created under <span class="inline">images/</span>.</li>
+          <li>Confirm the Cloudflare lifecycle rule for <span class="inline">images/</span> is enabled.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="ellivien-standard-footer">
+      <p>Ellivien companion portal guide pack.</p>
+      <p class="ellivien-footer-note">Built for AI-assisted installation. Adapt carefully to the target portal rather than replacing working thread, sync, or memory systems.</p>
+      <p class="ellivien-footer-note">Open source under the Apache License 2.0. Images remain private in R2 until the configured ten-day lifecycle rule removes them.</p>
+    </footer>
+  </main>
+</body>
+</html>

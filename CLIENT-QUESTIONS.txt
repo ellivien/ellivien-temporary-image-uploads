@@ -1,0 +1,38 @@
+Private temporary image upload recommendation
+=============================================
+
+Recommended setup:
+
+Add a small plus button beside the message box. The user selects up to four
+images, checks the previews, optionally adds a caption in the normal message
+box, and sends.
+
+The portal resizes the images before uploading them through the user's existing
+authenticated session to a private Cloudflare R2 bucket. When Send is pressed,
+the portal fetches those private images once and gives them to the companion in
+that message only.
+
+The saved thread contains the user's words and a short attachment note, not
+image data. Old uploads are removed automatically by a Cloudflare lifecycle
+rule, normally after ten days.
+
+Required decisions:
+
+1. Does the portal already have a real login/session system that the upload and
+   protected retrieval functions can reuse?
+2. Is image/photo upload enough for now, leaving documents for a later feature?
+3. Is four images per message the right limit?
+4. Is a maximum image dimension of 1024 px suitable?
+5. Is ten-day automatic deletion suitable?
+6. Should PNG transparency be preserved, or is smaller JPEG conversion better?
+
+Security boundary:
+
+Do not deploy the upload endpoint without authentication. Do not make the R2
+bucket public. Do not put storage credentials or a production shared secret in
+browser code. The supplied functions return 401 until portal authentication is
+connected.
+
+General documents should remain a separate feature because PDF, DOCX and text
+uploads require extraction, indexing and persistence decisions that images do
+not.
